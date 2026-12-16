@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/* Тёмная тема полностью отключена: вариант dark: никогда не срабатывает. */
+@custom-variant dark (&:where(.dark-never, .dark-never *));
+
+@theme {
+  --color-sky: #8ebbff;
+  --color-sky-deep: #3d73d6;
+  --color-sky-soft: #cfe1ff;
+  --color-sky-mist: #e6efff;
+  --color-lilac: #b6a0ed;
+  --color-lilac-deep: #6f55c6;
+  --color-lilac-soft: #ddd2f8;
+  --color-lilac-mist: #efe9fc;
+  --color-sun: #ffdb65;
+  --color-sun-deep: #c98f00;
+  --color-sun-soft: #ffeaa6;
+  --color-sun-mist: #fff6d6;
+  --color-coral: #ff997d;
+  --color-coral-deep: #e2603f;
+  --color-coral-soft: #ffc9ba;
+  --color-coral-mist: #ffebe5;
+  --color-page: #f5f8ff;
+  --color-ink: #262f5e;
+  --color-ink-soft: #545e8f;
+  --color-wa: #25d366;
+  --color-wa-deep: #12a64e;
+
+  --font-sans: var(--font-nunito), "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-drift: drift 38s linear infinite;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-spin-gear: spin 9s linear infinite;
+  --animate-wiggle: wiggle 3.6s ease-in-out infinite;
+  --animate-blink: blink 4.5s ease-in-out infinite;
+  --animate-bob: bob 2.8s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-9px) rotate(3deg); }
+  }
+  @keyframes drift {
+    from { transform: translateX(-12vw); }
+    to { transform: translateX(112vw); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.7); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  @keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.1); }
+  }
+  /* squash & stretch: присед → прыжок → приземление */
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    12% { transform: translateY(0) scale(1.06, 0.94); }
+    45% { transform: translateY(-7px) scale(0.97, 1.04); }
+    70% { transform: translateY(0) scale(1.03, 0.97); }
+  }
+}
+
+/* ───────────── Только светлая тема ───────────── */
+:root {
+  color-scheme: light only;
+  --hh: 60px; /* высота шапки */
+  --pad-y: clamp(28px, 5.5svh, 64px);
+  --h2: clamp(1.6rem, 1.15rem + 1.6vw, 2.5rem);
+}
+@media (min-width: 1024px) {
+  :root {
+    --hh: 68px;
+  }
+}
+
+html {
+  color-scheme: light only;
+  background: var(--color-page);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--hh);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Даже при системной тёмной теме цвета остаются светлыми */
+@media (prefers-color-scheme: dark) {
+  :root,
+  html,
+  body {
+    color-scheme: light only;
+    background: var(--color-page);
+    color: var(--color-ink);
+  }
+}
+
+/* Отступ под шапку задаётся один раз: scroll-padding-top у html (работает и для хэша в адресе, и для фокуса).
+   scroll-margin-top у разделов = 0, чтобы отступы не суммировались. */
+section[id] {
+  scroll-margin-top: 0px;
+}
+
+/* В слое base, чтобы утилиты Tailwind (hidden, sm:block…) могли это переопределять */
+@layer base {
+  img,
+  video,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-lilac-deep);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* Пока применяется сохранённый вручную язык (только если ранее выбран русский) */
+html.lang-pending body {
+  visibility: hidden;
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 640px) {
+  .container-x {
+    padding-inline: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  .container-x {
+    padding-inline: 32px;
+  }
+}
+
+.h2 {
+  font-size: var(--h2);
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Органические формы (асимметричные «капли» и «облака») */
+.blob-a { border-radius: 62% 38% 55% 45% / 48% 58% 42% 52%; }
+.blob-b { border-radius: 42% 58% 38% 62% / 55% 40% 60% 45%; }
+.blob-c { border-radius: 55% 45% 65% 35% / 40% 55% 45% 60%; }
+.blob-d { border-radius: 36% 64% 52% 48% / 62% 38% 62% 38%; }
+.pebble { border-radius: 28px 46px 32px 52px / 44px 30px 50px 34px; }
+.pebble-2 { border-radius: 52px 30px 46px 28px / 30px 48px 32px 50px; }
+
+/* Мягко «дышащая» форма маски */
+@keyframes morph {
+  0%, 100% { border-radius: 62% 38% 55% 45% / 48% 58% 42% 52%; }
+  50% { border-radius: 45% 55% 40% 60% / 58% 44% 56% 42%; }
+}
+.animate-morph {
+  animation: morph 14s ease-in-out infinite;
+}
+
+/* Звёздное небо из точек — без картинок */
+.stars-bg {
+  background-image:
+    radial-gradient(circle at 12% 18%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 78% 12%, #ffdb65 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 42% 72%, #fff 0 1.2px, transparent 2px),
+    radial-gradient(circle at 88% 64%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 24% 88%, #ffdb65 0 1.2px, transparent 2px),
+    radial-gradient(circle at 60% 30%, #fff 0 1px, transparent 2px);
+  background-size: 240px 240px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
