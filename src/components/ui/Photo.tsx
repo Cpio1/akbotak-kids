@@ -1,26 +1,26 @@
 import type { Photo as PhotoT } from "@/lib/media";
-import { asset } from "@/lib/media";
+import { asset, srcSet } from "@/lib/media";
 
-/**
- * Фото, вписанное в фигурную рамку: object-fit: cover сохраняет пропорции (без растягивания),
- * точка фокуса смещена вверх, чтобы не срезать лица детей.
- */
+/** Фото из набора размеров. Пропорции сохраняются: рамка всегда повторяет пропорции кадра, поэтому ничего не обрезается. */
 export function Photo({
   photo,
   alt,
+  sizes,
   className,
   priority = false,
-  focus = "50% 35%",
 }: {
   photo: PhotoT;
   alt: string;
+  /** Ширина на экране — по ней браузер выбирает файл */
+  sizes: string;
   className?: string;
   priority?: boolean;
-  focus?: string;
 }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
+      srcSet={srcSet(photo)}
+      sizes={sizes}
       src={asset(photo.src)}
       alt={alt}
       width={photo.width}
@@ -29,7 +29,6 @@ export function Photo({
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       className={`h-full w-full object-cover ${className ?? ""}`}
-      style={{ objectPosition: focus }}
     />
   );
 }

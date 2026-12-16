@@ -20,6 +20,9 @@
 # production
 /build
 
+# WebP-копии фото (создаются скриптом scripts/media-manifest.mjs)
+/public/images/optimized/
+
 # misc
 .DS_Store
 *.pem

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./shapes.css";
 
 /* Тёмная тема полностью отключена: вариант dark: никогда не срабатывает. */
 @custom-variant dark (&:where(.dark-never, .dark-never *));
@@ -101,17 +102,6 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Даже при системной тёмной теме цвета остаются светлыми */
-@media (prefers-color-scheme: dark) {
-  :root,
-  html,
-  body {
-    color-scheme: light only;
-    background: var(--color-page);
-    color: var(--color-ink);
-  }
-}
-
 /* Отступ под шапку задаётся один раз: scroll-padding-top у html (работает и для хэша в адресе, и для фокуса).
    scroll-margin-top у разделов = 0, чтобы отступы не суммировались. */
 section[id] {
@@ -179,6 +169,9 @@ html.lang-pending body {
 .blob-d { border-radius: 36% 64% 52% 48% / 62% 38% 62% 38%; }
 .pebble { border-radius: 28px 46px 32px 52px / 44px 30px 50px 34px; }
 .pebble-2 { border-radius: 52px 30px 46px 28px / 30px 48px 32px 50px; }
+
+/* Тень повторяет контур фигурной рамки (box-shadow обрезался бы вместе с ней) */
+.shape-shadow { filter: drop-shadow(0 12px 14px rgba(38, 47, 94, 0.18)); }
 
 /* Мягко «дышащая» форма маски */
 @keyframes morph {

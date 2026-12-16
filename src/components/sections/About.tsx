@@ -2,14 +2,18 @@
 
 import { motion } from "framer-motion";
 import { useLang } from "@/i18n/LangProvider";
-import { Cloud, IconClock, Planet, Sparkle, Star } from "../decor/Art";
+import { aboutPhoto } from "@/lib/media";
+import { galleryPhoto } from "@/lib/photos";
+import { Cloud, IconClock, Sparkle, Star } from "../decor/Art";
+import { Butterfly, Flower, Rainbow } from "../decor/Shapes";
+import { ZoomPhoto } from "../ui/PhotoFrame";
 import { Reveal } from "../ui/Reveal";
 import { SectionHead } from "../ui/SectionHead";
 
 const ic = "h-[46%] w-[46%]";
 const icons = [
   // Қазақ тілі — буква «Ә»
-  <span key="0" className="text-[clamp(28px,3.4vw,40px)] font-black leading-none text-white">Ә</span>,
+  <span key="0" className="text-[32px] font-black leading-none text-white">Ә</span>,
   // развитие — росток
   <svg key="1" viewBox="0 0 24 24" className={ic} fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
     <path d="M12 21v-9" />
@@ -30,74 +34,86 @@ const icons = [
   <IconClock key="5" className={`${ic} text-white`} />,
 ];
 
-const planets = [
-  { bg: "#8EBBFF", ring: "#FFDB65", size: "w-[78%]", dy: "", radius: "50%" },
-  { bg: "#B6A0ED", ring: "#FF997D", size: "w-[64%]", dy: "sm:translate-y-6", radius: "56% 44% 52% 48% / 48% 54% 46% 52%" },
-  { bg: "#FF997D", ring: "#8EBBFF", size: "w-[72%]", dy: "", radius: "46% 54% 44% 56% / 56% 46% 54% 44%" },
-  { bg: "#FFDB65", ring: "#B6A0ED", size: "w-[66%]", dy: "sm:-translate-y-3", radius: "54% 46% 58% 42% / 46% 56% 44% 54%" },
-  { bg: "#7FD0A8", ring: "#FFDB65", size: "w-[76%]", dy: "sm:translate-y-4", radius: "50%" },
-  { bg: "#8EBBFF", ring: "#FF997D", size: "w-[62%]", dy: "", radius: "44% 56% 48% 52% / 54% 44% 56% 46%" },
+/** Шесть разных фигур: облачко, цветок, звезда, капля, клевер, волна */
+const marks = [
+  { bg: "#8EBBFF", ring: "#CFE1FF", shape: "shape-puff", dy: "" },
+  { bg: "#7FD0A8", ring: "#DDF3E7", shape: "shape-bloom", dy: "lg:translate-y-3" },
+  { bg: "#FF997D", ring: "#FFE0D6", shape: "shape-starfish", dy: "" },
+  { bg: "#B6A0ED", ring: "#E6DDFB", shape: "shape-drop-sm", dy: "lg:translate-y-3" },
+  { bg: "#FFC93A", ring: "#FFF0BC", shape: "shape-clover", dy: "" },
+  { bg: "#5B8FE8", ring: "#CFE1FF", shape: "shape-ripple", dy: "lg:translate-y-3" },
 ];
+
+const photo = aboutPhoto ?? galleryPhoto("image6");
 
 export function About() {
   const { t } = useLang();
   return (
-    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-x-clip bg-white py-[var(--pad-y)]">
+    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-clip bg-white py-[var(--pad-y)]">
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
-        <Cloud className="absolute -left-10 top-6 w-40 opacity-100" color="#EEF3FF" />
-        <Cloud className="absolute -right-8 bottom-10 w-48" color="#F3EFFD" />
-        <Sparkle className="absolute right-[12%] top-[12%] w-4 animate-twinkle" color="#FFDB65" />
+        <Cloud className="absolute -left-8 top-8 w-32" color="#EEF3FF" />
+        <Cloud className="absolute right-[2%] top-[4%] hidden w-28 lg:block" color="#F3EFFD" />
+        <Sparkle className="absolute left-[46%] top-[9%] w-4 animate-twinkle" color="#FFDB65" />
+        {/* волна под созвездием преимуществ */}
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-32 w-full lg:h-[30%]">
+          <path d="M0 70C180 10 340 20 520 60s360 60 520 10 280-60 400-20v170H0Z" fill="#F4F7FF" />
+        </svg>
       </div>
 
-      <div className="container-x grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
-        <Reveal>
-          <SectionHead id="about" kicker={t.about.kicker} title={t.about.title} tone="lilac" />
-          {/* текст в «облаке» */}
-          <div className="relative mt-6">
-            <div className="absolute -inset-x-3 -inset-y-2 -z-10 bg-sky-mist sm:-inset-x-6 sm:-inset-y-4" style={{ borderRadius: "48% 52% 40% 60% / 60% 44% 56% 40%" }} aria-hidden />
-            <p className="text-[16px] font-extrabold leading-snug text-ink sm:text-[18px]">{t.about.lead}</p>
-            <p className="mt-3 text-[15px] font-semibold leading-relaxed text-ink-soft">{t.about.text}</p>
-          </div>
-        </Reveal>
+      <div className="container-x">
+        <div className={`grid items-center gap-7 ${photo ? "lg:grid-cols-[1.12fr_0.88fr] lg:gap-14" : ""}`}>
+          <Reveal>
+            <SectionHead id="about" kicker={t.about.kicker} title={t.about.title} tone="lilac" />
+            {/* реплика в «облачке» с хвостиком-пузырьками */}
+            <div className="relative mt-6 bg-sky-mist px-5 py-5 sm:px-8 sm:py-6" style={{ borderRadius: "46px 60px 54px 70px / 54px 46px 66px 50px" }}>
+              <p className="text-[16px] font-extrabold leading-snug text-ink sm:text-[18px]">{t.about.lead}</p>
+              <p className="mt-3 text-[15px] font-semibold leading-relaxed text-ink-soft">{t.about.text}</p>
+              <span className="absolute -right-4 bottom-4 hidden h-6 w-6 rounded-full bg-sky-mist lg:block" aria-hidden />
+              <span className="absolute -right-9 bottom-1 hidden h-3.5 w-3.5 rounded-full bg-sky-mist lg:block" aria-hidden />
+            </div>
+          </Reveal>
+
+          {photo && (
+            <Reveal delay={0.08} className="relative mx-auto w-full max-w-[400px] lg:max-w-[min(440px,54svh)]">
+              <div className="absolute -inset-x-[4%] -bottom-[6%] top-[22%] -z-10 bg-lilac-mist" style={{ borderRadius: "46% 54% 40% 60% / 58% 44% 56% 42%" }} aria-hidden />
+              <ZoomPhoto photo={photo} shape="shape-cloud" accent="#FFDB65" sizes="(min-width: 1024px) 440px, (min-width: 440px) 400px, 92vw" />
+              <Rainbow className="absolute -left-3 -top-6 w-14 -rotate-12 animate-float-slow sm:-left-6 sm:w-16" />
+              <Butterfly className="absolute -right-1 -top-4 w-9 animate-wiggle" />
+              <Flower className="absolute -bottom-4 right-[10%] w-9 animate-float" color="#FF997D" />
+            </Reveal>
+          )}
+        </div>
 
         {/* созвездие преимуществ */}
-        <div className="relative">
-          <svg viewBox="0 0 300 200" preserveAspectRatio="none" className="absolute inset-0 -z-10 hidden h-full w-full sm:block" aria-hidden>
-            <path d="M50 50 150 70 250 45M50 150 150 160 250 140M50 50 50 150M150 70 150 160M250 45 250 140" fill="none" stroke="#B6A0ED" strokeOpacity=".5" strokeWidth="1.5" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
+        <div className="relative mt-9 lg:mt-8">
+          <svg viewBox="0 0 1200 80" preserveAspectRatio="none" className="absolute inset-x-[6%] top-3 -z-10 hidden h-14 w-[88%] lg:block" aria-hidden>
+            <path d="M0 30C120 90 180 70 240 50S400 0 480 30s160 50 240 30 160-50 240-30 140 50 240 10" fill="none" stroke="#B6A0ED" strokeOpacity=".7" strokeWidth="2" strokeDasharray="2 8" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           </svg>
-          <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-y-8">
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-2">
             {t.about.items.map(([title, text], i) => {
-              const p = planets[i];
+              const m = marks[i];
               return (
                 <motion.li
                   key={i}
-                  initial={{ opacity: 0, scale: 0.6, y: 20 }}
+                  initial={{ opacity: 0, scale: 0.7, y: 18 }}
                   whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ type: "spring", stiffness: 220, damping: 14, delay: i * 0.06 }}
-                  className={`group flex flex-col items-center text-center ${p.dy} ${i % 2 ? "translate-y-3 sm:translate-y-0" : ""}`}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ type: "spring", stiffness: 220, damping: 15, delay: i * 0.05 }}
                 >
-                  <div className={`relative aspect-square max-w-[104px] ${p.size}`}>
-                    <span
-                      className="absolute inset-[-10%] rotate-[-18deg] border-2 border-dashed transition-transform duration-700 group-hover:rotate-[60deg]"
-                      style={{ borderColor: p.ring, borderRadius: "50%", transform: "scaleY(.55)" }}
-                      aria-hidden
-                    />
-                    <span
-                      className="absolute inset-0 grid place-items-center shadow-[inset_-8px_-8px_0_rgba(0,0,0,0.08),0_12px_20px_-12px_rgba(38,47,94,0.45)] transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-105"
-                      style={{ background: p.bg, borderRadius: p.radius }}
-                    >
-                      {icons[i]}
-                      <span className="absolute left-[20%] top-[16%] h-[14%] w-[22%] -rotate-[30deg] rounded-full bg-white/50" aria-hidden />
-                    </span>
+                  <div className={`group flex flex-col items-center text-center ${m.dy}`}>
+                    <div className="relative h-[70px] w-[70px] lg:h-[74px] lg:w-[74px]">
+                      <span className={`absolute inset-0 translate-x-1 translate-y-1 scale-[1.1] transition-transform duration-500 group-hover:rotate-[30deg] ${m.shape}`} style={{ background: m.ring }} aria-hidden />
+                      <span className={`absolute inset-0 grid place-items-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 ${m.shape}`} style={{ background: m.bg }}>
+                        {icons[i]}
+                      </span>
+                    </div>
+                    <span className="mt-2.5 text-[15px] font-black leading-tight text-ink">{title}</span>
+                    <span className="mt-0.5 max-w-[17ch] text-[13px] font-semibold leading-snug text-ink-soft">{text}</span>
                   </div>
-                  <span className="mt-2.5 text-[15px] font-black leading-tight text-ink">{title}</span>
-                  <span className="mt-0.5 max-w-[16ch] text-[13px] font-semibold leading-snug text-ink-soft">{text}</span>
                 </motion.li>
               );
             })}
           </ul>
-          <Planet tone="sun" className="absolute -right-2 -top-6 hidden w-10 animate-float lg:block" />
         </div>
       </div>
     </section>

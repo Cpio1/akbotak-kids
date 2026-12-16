@@ -9,6 +9,7 @@ import { Food } from "@/components/sections/Food";
 import { Gallery } from "@/components/sections/Gallery";
 import { Groups } from "@/components/sections/Groups";
 import { Hero } from "@/components/sections/Hero";
+import { ParentsSection } from "@/components/sections/ParentsSection";
 import { LangProvider } from "@/i18n/LangProvider";
 
 export default function Page() {
@@ -21,6 +22,7 @@ export default function Page() {
         <Groups />
         <Food />
         <Clubs />
+        <ParentsSection />
         <Gallery />
         <Documents />
         <Contacts />

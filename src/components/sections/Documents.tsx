@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import { useLang } from "@/i18n/LangProvider";
 import { asset, documentFiles } from "@/lib/media";
 import { isUrl, site, type DocLinkKind } from "@/lib/site";
-import { FileDoc, Folder, IconArrow, Sparkle } from "../decor/Art";
+import { FileDoc, Folder, IconArrow } from "../decor/Art";
+import { Edge, Flower, Moon } from "../decor/Shapes";
 import { SectionHead } from "../ui/SectionHead";
 
 const kindTone: Record<DocLinkKind, "sky" | "lilac" | "coral"> = { gdrive: "sky", mailru: "lilac", pdf: "coral" };
@@ -31,26 +32,39 @@ export function Documents() {
   const empty = items.length === 0;
 
   return (
-    <section id="documents" aria-labelledby="documents-title" className="relative isolate overflow-x-clip bg-lilac-mist py-[var(--pad-y)]">
+    <section id="documents" aria-labelledby="documents-title" className="relative isolate overflow-clip bg-lilac-mist py-[var(--pad-y)]">
+      <Edge kind="scallop" color="#FBF9FF" />
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
+        <span className="absolute -bottom-12 -left-10 h-40 w-40 bg-lilac-soft shape-ripple" />
+        <span className="absolute -right-10 top-[18%] h-32 w-32 bg-coral-mist shape-starfish" />
+        <Moon className="absolute left-[34%] top-[20%] hidden w-10 animate-float-slow lg:block" color="#FFDB65" />
+      </div>
       <div className="container-x grid items-center gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
         <SectionHead id="documents" kicker={t.documents.kicker} title={t.documents.title} lead={t.documents.lead} tone="coral" />
 
         {empty ? (
           // Ссылок ещё нет: показываем аккуратные «папки» без кнопок и фиктивных документов
-          <div className="relative bg-white/70 px-4 py-5 sm:px-6" style={{ borderRadius: "40px 64px 44px 70px / 60px 40px 66px 44px" }}>
-            <ul className="grid grid-cols-3 gap-2 sm:gap-4">
+          <div className="relative">
+            {/* папки сушатся на верёвке, как детские рисунки */}
+            <svg viewBox="0 0 600 60" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-12 w-full" aria-hidden>
+              <path d="M0 10C150 54 450 54 600 10" fill="none" stroke="#8C72DA" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <ul className="relative grid grid-cols-3 gap-2 pt-5 sm:gap-5">
               {(["gdrive", "mailru", "pdf"] as const).map((k, i) => (
-                <li key={k} className={`flex flex-col items-center text-center ${i === 1 ? "-translate-y-2" : ""}`}>
-                  <div className="relative w-[78%] max-w-[110px] animate-float" style={{ animationDelay: `${-i * 1.4}s` }}>
-                    {k === "pdf" ? <FileDoc className="mx-auto w-[64%]" /> : <Folder tone={kindTone[k]} className="w-full" />}
-                    <span className="absolute -right-1 -top-1 rounded-full bg-sun px-2 py-0.5 text-[10px] font-black text-ink shadow-sm sm:text-[11px]">{t.documents.soon}</span>
+                <li key={k} className={`relative flex flex-col items-center px-2 pb-4 pt-7 text-center ${["mt-1 -rotate-2", "mt-4", "mt-1 rotate-2"][i]}`}>
+                  <span className="absolute inset-x-0 bottom-0 top-3 -z-10 bg-white/85" style={{ borderRadius: ["26px 40px 30px 46px / 36px 28px 44px 30px", "50% 50% 34px 34px / 34% 34% 26px 26px", "44px 24px 48px 28px / 28px 42px 30px 40px"][i] }} aria-hidden />
+                  {/* прищепка */}
+                  <span className="absolute top-0 h-7 w-2.5 rounded-full shadow-sm" style={{ background: ["#FF997D", "#FFDB65", "#8EBBFF"][i] }} aria-hidden />
+                  <div className="relative flex h-[68px] w-full max-w-[100px] items-center justify-center sm:h-[84px]">
+                    {k === "pdf" ? <FileDoc className="h-full" /> : <Folder tone={kindTone[k]} className="w-[86%]" />}
+                    <span className="absolute -right-1 -top-1 bg-sun px-2 py-0.5 text-[11px] font-black text-ink shadow-sm" style={{ borderRadius: "12px 12px 12px 3px" }}>{t.documents.soon}</span>
                   </div>
                   <span className="mt-2 text-[12px] font-extrabold leading-tight text-ink sm:text-[14px]">{t.documents.kinds[k]}</span>
                 </li>
               ))}
             </ul>
             <p className="mt-4 flex items-center justify-center gap-2 text-center text-[14px] font-bold text-ink-soft">
-              <Sparkle className="h-4 w-4 shrink-0 animate-twinkle" color="#FF997D" />
+              <Flower className="h-5 w-5 shrink-0" />
               {t.documents.empty}
             </p>
           </div>

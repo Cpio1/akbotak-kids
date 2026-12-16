@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/site";
+import { parentsKk, parentsRu } from "./parents";
 
 export const DEFAULT_LANG: Lang = "kk";
 export const LANG_STORAGE_KEY = "akbotak-lang";
@@ -14,6 +15,7 @@ const kk = {
     groups: "Топтар",
     food: "Тамақтану",
     clubs: "Үйірмелер",
+    parents: "Ата-аналарға",
     gallery: "Галерея",
     documents: "Құжаттар",
     contacts: "Байланыс",
@@ -92,6 +94,7 @@ const kk = {
       robo: ["Робототехника", "Құрастырамыз, ойлаймыз, жаңалық ашамыз"],
     },
   },
+  parents: parentsKk,
   gallery: {
     title: "Галерея",
     kicker: "Жарқын сәттер",
@@ -105,7 +108,11 @@ const kk = {
     close: "Жабу",
     prev: "Алдыңғы фото",
     next: "Келесі фото",
-    more: "тағы",
+    all: "Барлық фотоны көру",
+    less: "Жинау",
+    page: "Бет",
+    prevPage: "Алдыңғы фотолар",
+    nextPage: "Келесі фотолар",
   },
   documents: {
     title: "Құжаттар",
@@ -154,6 +161,7 @@ const ru: Dict = {
     groups: "Группы",
     food: "Питание",
     clubs: "Кружки",
+    parents: "Родителям",
     gallery: "Галерея",
     documents: "Документы",
     contacts: "Контакты",
@@ -232,6 +240,7 @@ const ru: Dict = {
       robo: ["Робототехника", "Конструируем, думаем, изобретаем"],
     },
   },
+  parents: parentsRu,
   gallery: {
     title: "Галерея",
     kicker: "Яркие моменты",
@@ -245,7 +254,11 @@ const ru: Dict = {
     close: "Закрыть",
     prev: "Предыдущее фото",
     next: "Следующее фото",
-    more: "ещё",
+    all: "Показать все фото",
+    less: "Свернуть",
+    page: "Страница",
+    prevPage: "Предыдущие фотографии",
+    nextPage: "Следующие фотографии",
   },
   documents: {
     title: "Документы",

@@ -40,7 +40,7 @@ export const site = {
   documents: [] as DocLink[],
 } as const;
 
-export const SECTIONS = ["about", "groups", "food", "clubs", "gallery", "documents", "contacts"] as const;
+export const SECTIONS = ["about", "groups", "food", "clubs", "parents", "gallery", "documents", "contacts"] as const;
 export type SectionId = (typeof SECTIONS)[number];
 
 /** Показываем только реальные http(s)-адреса. */

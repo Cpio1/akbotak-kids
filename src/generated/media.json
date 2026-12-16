@@ -1,9 +1,353 @@
 {
-  "hero": null,
+  "hero": {
+    "name": "main-page.jpeg",
+    "src": "/images/optimized/main-page-1122dcac-1280.webp",
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      {
+        "src": "/images/optimized/main-page-1122dcac-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/optimized/main-page-1122dcac-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/optimized/main-page-1122dcac-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
   "hero2Photo": null,
   "heroVideo": null,
   "about": null,
   "logo": null,
-  "gallery": [],
+  "gallery": [
+    {
+      "name": "image1.jpeg",
+      "src": "/images/optimized/image1-f412ba56-720.webp",
+      "width": 720,
+      "height": 1280,
+      "variants": [
+        {
+          "src": "/images/optimized/image1-f412ba56-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image1-f412ba56-720.webp",
+          "width": 720
+        }
+      ]
+    },
+    {
+      "name": "image2.jpeg",
+      "src": "/images/optimized/image2-69e5766b-1280.webp",
+      "width": 1280,
+      "height": 960,
+      "variants": [
+        {
+          "src": "/images/optimized/image2-69e5766b-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image2-69e5766b-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/image2-69e5766b-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    {
+      "name": "image3.jpeg",
+      "src": "/images/optimized/image3-dd0b9044-1280.webp",
+      "width": 1280,
+      "height": 960,
+      "variants": [
+        {
+          "src": "/images/optimized/image3-dd0b9044-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image3-dd0b9044-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/image3-dd0b9044-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    {
+      "name": "image4.jpeg",
+      "src": "/images/optimized/image4-a3a7bb06-589.webp",
+      "width": 589,
+      "height": 1042,
+      "variants": [
+        {
+          "src": "/images/optimized/image4-a3a7bb06-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image4-a3a7bb06-589.webp",
+          "width": 589
+        }
+      ]
+    },
+    {
+      "name": "image5.jpeg",
+      "src": "/images/optimized/image5-e98d7f07-589.webp",
+      "width": 589,
+      "height": 1042,
+      "variants": [
+        {
+          "src": "/images/optimized/image5-e98d7f07-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image5-e98d7f07-589.webp",
+          "width": 589
+        }
+      ]
+    },
+    {
+      "name": "image6.jpeg",
+      "src": "/images/optimized/image6-ed9cf8f6-1600.webp",
+      "width": 1600,
+      "height": 1200,
+      "variants": [
+        {
+          "src": "/images/optimized/image6-ed9cf8f6-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image6-ed9cf8f6-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/image6-ed9cf8f6-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "name": "image7.jpeg",
+      "src": "/images/optimized/image7-bcb9612e-1600.webp",
+      "width": 1600,
+      "height": 1200,
+      "variants": [
+        {
+          "src": "/images/optimized/image7-bcb9612e-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image7-bcb9612e-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/image7-bcb9612e-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "name": "image8.jpeg",
+      "src": "/images/optimized/image8-e3da0537-1600.webp",
+      "width": 1600,
+      "height": 1200,
+      "variants": [
+        {
+          "src": "/images/optimized/image8-e3da0537-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image8-e3da0537-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/image8-e3da0537-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "name": "image9.jpeg",
+      "src": "/images/optimized/image9-3da70c60-1600.webp",
+      "width": 1600,
+      "height": 1200,
+      "variants": [
+        {
+          "src": "/images/optimized/image9-3da70c60-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image9-3da70c60-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/image9-3da70c60-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "name": "image10.jpeg",
+      "src": "/images/optimized/image10-e7eb489a-1600.webp",
+      "width": 1600,
+      "height": 1200,
+      "variants": [
+        {
+          "src": "/images/optimized/image10-e7eb489a-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image10-e7eb489a-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/image10-e7eb489a-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "name": "image11.jpeg",
+      "src": "/images/optimized/image11-7ee3123f-1600.webp",
+      "width": 1600,
+      "height": 1200,
+      "variants": [
+        {
+          "src": "/images/optimized/image11-7ee3123f-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image11-7ee3123f-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/image11-7ee3123f-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "name": "image12.jpeg",
+      "src": "/images/optimized/image12-f3f3ba47-1434.webp",
+      "width": 1434,
+      "height": 1131,
+      "variants": [
+        {
+          "src": "/images/optimized/image12-f3f3ba47-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image12-f3f3ba47-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/image12-f3f3ba47-1434.webp",
+          "width": 1434
+        }
+      ]
+    },
+    {
+      "name": "image13.jpeg",
+      "src": "/images/optimized/image13-49fb323e-718.webp",
+      "width": 718,
+      "height": 1600,
+      "variants": [
+        {
+          "src": "/images/optimized/image13-49fb323e-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image13-49fb323e-718.webp",
+          "width": 718
+        }
+      ]
+    },
+    {
+      "name": "image14.jpeg",
+      "src": "/images/optimized/image14-277928a9-1600.webp",
+      "width": 1600,
+      "height": 1200,
+      "variants": [
+        {
+          "src": "/images/optimized/image14-277928a9-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image14-277928a9-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/image14-277928a9-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "name": "image15.jpeg",
+      "src": "/images/optimized/image15-52ffdc6b-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "variants": [
+        {
+          "src": "/images/optimized/image15-52ffdc6b-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image15-52ffdc6b-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/image15-52ffdc6b-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "name": "image16.jpeg",
+      "src": "/images/optimized/image16-d74a34d7-1200.webp",
+      "width": 1200,
+      "height": 1600,
+      "variants": [
+        {
+          "src": "/images/optimized/image16-d74a34d7-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/image16-d74a34d7-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/image16-d74a34d7-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    {
+      "name": "iamge17.jpeg",
+      "src": "/images/optimized/iamge17-4fc22e73-1200.webp",
+      "width": 1200,
+      "height": 1600,
+      "variants": [
+        {
+          "src": "/images/optimized/iamge17-4fc22e73-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/optimized/iamge17-4fc22e73-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/optimized/iamge17-4fc22e73-1200.webp",
+          "width": 1200
+        }
+      ]
+    }
+  ],
   "documents": []
 }

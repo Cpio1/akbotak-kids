@@ -1,7 +1,7 @@
 import media from "@/generated/media.json";
 
 /** Файлы из public/ — список создаётся автоматически скриптом scripts/media-manifest.mjs. */
-export type Photo = { name: string; src: string; width: number; height: number };
+export type Photo = { name: string; src: string; width: number; height: number; variants: { src: string; width: number }[] };
 export type Video = { name: string; src: string; type: string };
 export type DocFile = { name: string; src: string; size: number };
 type Logo = { name: string; src: string };
@@ -19,6 +19,9 @@ const data = media as Manifest;
 
 /** Добавляет basePath (подпапку GitHub Pages) к пути файла из public/. */
 export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
+/** Набор размеров: браузер сам загружает подходящий (телефону — лёгкий, большому экрану — чёткий). */
+export const srcSet = (photo: Photo) => photo.variants.map((v) => `${asset(v.src)} ${v.width}w`).join(", ");
 
 export const heroPhoto = data.hero;
 export const hero2Photo = data.hero2Photo;

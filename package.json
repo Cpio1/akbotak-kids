@@ -7,6 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/media-manifest.mjs",
     "build": "next build",
+    "postbuild": "node scripts/prune-originals.mjs",
     "preview": "node scripts/preview.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
@@ -24,6 +25,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "sharp": "^0.35.5",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

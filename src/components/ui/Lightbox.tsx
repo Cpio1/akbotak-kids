@@ -4,7 +4,9 @@ import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useLang } from "@/i18n/LangProvider";
-import { asset, type Photo } from "@/lib/media";
+import { asset, srcSet, type Photo } from "@/lib/media";
+import { captionOf } from "@/lib/photos";
+import { trapTab, useScrollLock } from "@/lib/useScrollLock";
 import { IconArrow } from "../decor/Art";
 
 const noop = () => () => {};
@@ -15,13 +17,18 @@ export function Lightbox({
   index,
   onClose,
   onIndex,
+  alt,
 }: {
   photos: Photo[];
   index: number | null;
   onClose: () => void;
   onIndex: (i: number) => void;
+  alt?: string;
 }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const multiTouch = useRef(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const open = index !== null;
   const count = photos.length;
@@ -35,41 +42,59 @@ export function Lightbox({
     [index, count, onIndex],
   );
 
+  useScrollLock(open);
+
+  // Фокус переходит на «закрыть», а после закрытия возвращается к фото, с которого начали
   useEffect(() => {
     if (!open) return;
-    const prevFocus = document.activeElement as HTMLElement | null;
+    openerRef.current = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    return () => openerRef.current?.focus?.({ preventScroll: true });
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight") go(1);
-      if (e.key === "ArrowLeft") go(-1);
+      if (e.key === "ArrowRight" && count > 1) go(1);
+      if (e.key === "ArrowLeft" && count > 1) go(-1);
+      trapTab(e, rootRef.current);
     };
     document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-      prevFocus?.focus?.();
-    };
-  }, [open, go, onClose]);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, go, onClose, count]);
+
+  // Соседние кадры загружаются заранее — листание без ожидания
+  useEffect(() => {
+    if (index === null || count < 2) return;
+    for (const step of [1, -1]) {
+      const next = photos[(index + step + count) % count];
+      const img = new Image();
+      img.sizes = "100vw";
+      img.srcset = srcSet(next);
+    }
+  }, [index, photos, count]);
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
+    if (multiTouch.current) return; // масштабирование двумя пальцами — не листаем
     if (info.offset.x < -60 || info.velocity.x < -400) go(1);
     else if (info.offset.x > 60 || info.velocity.x > 400) go(-1);
   };
 
   if (!mounted) return null;
   const photo = index !== null ? photos[index] : null;
+  const caption = photo ? (alt ?? captionOf(photo)?.[lang] ?? "") : "";
 
   return createPortal(
     <AnimatePresence>
       {photo && index !== null && (
         <motion.div
           key="lightbox"
+          ref={rootRef}
           role="dialog"
           aria-modal="true"
-          aria-label={`${t.gallery.photo} ${index + 1} ${t.gallery.of} ${count}`}
+          aria-label={caption || t.gallery.photo}
+          onTouchStart={(e) => (multiTouch.current = e.touches.length > 1)}
           className="stars-bg fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#1E2550]/95 px-3 py-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -93,12 +118,18 @@ export function Lightbox({
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.img
                 key={photo.src}
+                srcSet={srcSet(photo)}
+                sizes="100vw"
                 src={asset(photo.src)}
-                alt={`${t.gallery.photo} ${index + 1}`}
+                alt={caption || `${t.gallery.photo} ${index + 1}`}
                 width={photo.width}
                 height={photo.height}
-                className="max-h-[calc(100svh-130px)] max-w-full touch-pan-y select-none rounded-[26px] object-contain"
-                style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+                className="touch-[pan-y_pinch-zoom] select-none rounded-[22px_34px_24px_38px]"
+                style={{
+                  aspectRatio: `${photo.width} / ${photo.height}`,
+                  width: `min(100%, calc((100svh - 168px) * ${(photo.width / photo.height).toFixed(4)}))`,
+                  height: "auto",
+                }}
                 draggable={false}
                 drag={count > 1 ? "x" : false}
                 dragConstraints={{ left: 0, right: 0 }}
@@ -111,6 +142,8 @@ export function Lightbox({
               />
             </AnimatePresence>
           </div>
+
+          {caption && <p className="mt-3 max-w-full px-2 text-center text-[15px] font-extrabold leading-tight text-white">{caption}</p>}
 
           {count > 1 && (
             <div className="mt-3 flex items-center gap-4 text-white" style={{ marginBottom: "env(safe-area-inset-bottom)" }}>

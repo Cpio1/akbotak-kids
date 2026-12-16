@@ -3,7 +3,8 @@
 import { useLang } from "@/i18n/LangProvider";
 import { isUrl, site } from "@/lib/site";
 import { waLink } from "@/lib/wa";
-import { Cloud, IconArrow, IconClock, IconInstagram, IconPhone, IconPin, IconWhatsApp, Planet, Rocket, Sparkle } from "../decor/Art";
+import { Cloud, IconArrow, IconClock, IconInstagram, IconPhone, IconPin, IconWhatsApp, Planet, Rocket } from "../decor/Art";
+import { Balloon, Edge, Flower, Leaf } from "../decor/Shapes";
 import { Reveal } from "../ui/Reveal";
 import { SectionHead } from "../ui/SectionHead";
 
@@ -12,12 +13,14 @@ function MapBox() {
   const { t, lang } = useLang();
   const embed = isUrl(site.map2gisEmbed) ? site.map2gisEmbed : "";
   const link = isUrl(site.map2gis) ? site.map2gis : "";
-  const shape = "70px 130px 80px 150px / 100px 70px 130px 80px";
+  const shape = "34% 22% 30% 18% / 30% 38% 26% 40%";
 
   return (
     <div className="relative">
-      <div className="absolute inset-0 translate-x-2.5 translate-y-3 bg-sky" style={{ borderRadius: shape }} aria-hidden />
-      <div className="relative h-[280px] overflow-hidden border-4 border-white bg-[#EAF1FF] shadow-[0_20px_40px_-24px_rgba(38,47,94,0.6)] sm:h-[340px] lg:h-[min(400px,52svh)]" style={{ borderRadius: shape }}>
+      <div className="absolute inset-0 translate-x-2 translate-y-2.5 rotate-[1.5deg] bg-sun" style={{ borderRadius: shape }} aria-hidden />
+      <Balloon className="absolute -top-5 right-[12%] z-10 w-7 animate-float-slow sm:-top-8 sm:w-9" color="#B6A0ED" />
+      <Flower className="absolute -bottom-4 left-[8%] z-10 w-9 animate-float sm:w-11" />
+      <div className="relative h-[260px] overflow-hidden border-4 border-white bg-[#EAF1FF] shadow-[0_20px_40px_-24px_rgba(38,47,94,0.6)] sm:h-[340px] lg:h-[min(380px,50svh)]" style={{ borderRadius: shape }}>
         {embed ? (
           <iframe src={embed} title={`${t.contacts.map}: ${site.address[lang]}`} className="h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
         ) : (
@@ -74,10 +77,17 @@ export function Contacts() {
   ];
 
   return (
-    <section id="contacts" aria-labelledby="contacts-title" className="relative isolate overflow-x-clip bg-white py-[var(--pad-y)] pb-[calc(var(--pad-y)+16px)]">
+    <section id="contacts" aria-labelledby="contacts-title" className="relative isolate overflow-clip bg-gradient-to-b from-white to-[#E9F2FF] py-[var(--pad-y)] pb-[calc(var(--pad-y)+16px)]">
+      <Edge kind="clouds" color="#EFE9FC" />
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
-        <Planet tone="sky" ring className="absolute -right-4 top-[8%] w-16 animate-float-slow" />
-        <Sparkle className="absolute left-[46%] top-[6%] w-4 animate-twinkle" color="#FFDB65" />
+        <Planet tone="sky" ring className="absolute -right-3 top-[10%] w-14 animate-float-slow" />
+        <Cloud className="absolute left-[43%] top-[12%] hidden w-20 lg:block" color="#E6EFFF" />
+        {/* холмы-лужайка перед подвалом */}
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-16 w-full sm:h-24">
+          <path d="M0 80C220 10 420 40 640 80s460 50 800-30v110H0Z" fill="#D3EEDD" />
+          <path d="M0 130c260-50 480-30 720-4s480 10 720-30v64H0Z" fill="#BFE6CE" />
+        </svg>
+        <Leaf className="absolute bottom-6 left-[47%] hidden w-6 lg:block" />
       </div>
       <div className="container-x grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
         <Reveal>
@@ -86,7 +96,7 @@ export function Contacts() {
             {rows.map((r, i) => {
               const inner = (
                 <>
-                  <span className="grid h-10 w-10 shrink-0 place-items-center text-white transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-110" style={{ background: r.bg, borderRadius: ["50%", "46% 54% 50% 50%", "54% 46% 48% 52%", "50%", "48% 52% 54% 46%"][i] }}>
+                  <span className={`grid h-11 w-11 shrink-0 place-items-center text-ink transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-110 ${["shape-drop-sm", "shape-puff", "shape-bloom", "shape-clover", "shape-ripple"][i]}`} style={{ background: r.bg }}>
                     {r.icon}
                   </span>
                   <span className="min-w-0">
@@ -97,11 +107,11 @@ export function Contacts() {
                 </>
               );
               const cls = `group flex items-center gap-3 py-2 pl-2 pr-4 transition-colors ${i % 2 ? "sm:ml-6" : ""}`;
-              const style = { borderRadius: ["999px 999px 999px 999px", "40px 999px 999px 40px", "999px 40px 40px 999px", "40px 999px 999px 40px", "999px 999px 999px 999px"][i] };
+              const style = { borderRadius: ["30px 30px 30px 10px", "30px 14px 30px 30px", "14px 30px 30px 30px", "30px 30px 14px 30px", "30px 12px 30px 20px"][i] };
               return (
                 <li key={r.label}>
                   {r.href ? (
-                    <a href={r.href} {...(r.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`${cls} bg-page hover:bg-sky-mist`} style={style}>
+                    <a href={r.href} {...(r.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`${cls} bg-white shadow-[0_6px_16px_-12px_rgba(38,47,94,0.5)] hover:bg-sky-mist`} style={style}>
                       {inner}
                     </a>
                   ) : (

@@ -5,16 +5,18 @@ import { useLang } from "@/i18n/LangProvider";
 import { heroPhoto, heroVideo } from "@/lib/media";
 import { site } from "@/lib/site";
 import { waLink } from "@/lib/wa";
-import { Cloud, Comet, IconPhone, IconWhatsApp, Planet, Robot, Rocket, Sparkle, Star } from "../decor/Art";
+import { Apple, Cloud, Comet, IconClock, IconPhone, IconWhatsApp, Planet, Robot, Rocket, Sparkle, Star } from "../decor/Art";
+import { Balloon, Flower, Sun } from "../decor/Shapes";
 import { HeroVideo } from "../ui/HeroVideo";
-import { Photo } from "../ui/Photo";
+import { ZoomPhoto } from "../ui/PhotoFrame";
 
+/** У каждого факта свой значок и своя форма */
 const facts = [
-  { key: "age", tone: "#8EBBFF", ring: "#5B8FE8", shape: "28px 40px 30px 44px / 36px 28px 44px 30px", dy: "lg:translate-y-0" },
-  { key: "groups", tone: "#B6A0ED", ring: "#8C72DA", shape: "40px 26px 44px 30px / 28px 42px 30px 40px", dy: "lg:translate-y-3" },
-  { key: "lang", tone: "#FFDB65", ring: "#F2B91C", shape: "30px 44px 26px 40px / 42px 30px 40px 28px", dy: "lg:-translate-y-1" },
-  { key: "food", tone: "#FF997D", ring: "#EC6F4F", shape: "44px 30px 40px 26px / 30px 40px 28px 42px", dy: "lg:translate-y-2" },
-  { key: "hours", tone: "#8EBBFF", ring: "#B6A0ED", shape: "26px 40px 30px 44px / 40px 28px 42px 30px", dy: "lg:-translate-y-1" },
+  { key: "age", tone: "#FFDB65", icon: <Star className="h-5 w-5" color="#fff" />, badge: "shape-bloom", shape: "28px 14px 24px 18px", dy: "" },
+  { key: "groups", tone: "#B6A0ED", icon: <Flower className="h-5.5 w-5.5" color="#fff" core="#FFDB65" />, badge: "shape-drop-sm", shape: "14px 28px 18px 26px", dy: "lg:translate-y-1" },
+  { key: "lang", tone: "#8EBBFF", icon: <span className="text-[19px] font-black leading-none text-white">Ә</span>, badge: "shape-puff", shape: "26px 20px 28px 8px", dy: "" },
+  { key: "food", tone: "#FFE3DA", icon: <Apple className="h-6 w-6" />, badge: "shape-clover", shape: "18px 26px 12px 28px", dy: "" },
+  { key: "hours", tone: "#FF997D", icon: <IconClock className="h-5 w-5 text-white" />, badge: "shape-ripple", shape: "28px 12px 26px 20px", dy: "lg:translate-y-1" },
 ] as const;
 
 /** Иллюстрация вместо фото, пока main-page.png не добавлено */
@@ -63,8 +65,8 @@ export function Hero() {
           <ellipse cx="1040" cy="380" rx="620" ry="240" fill="none" stroke="#B6A0ED" strokeOpacity=".35" strokeWidth="2" strokeDasharray="3 12" transform="rotate(-12 1040 380)" />
           <ellipse cx="300" cy="620" rx="520" ry="160" fill="none" stroke="#8EBBFF" strokeOpacity=".35" strokeWidth="2" strokeDasharray="2 10" transform="rotate(8 300 620)" />
         </svg>
-        <Planet tone="coral" className="absolute left-[3%] top-[16%] w-10 animate-float sm:w-14" />
-        <Planet tone="sun" ring className="absolute right-[2%] top-[13%] hidden w-16 animate-float-slow sm:block lg:right-[45%] lg:top-[10%] lg:w-14" />
+        <Planet tone="coral" className="absolute left-[3%] top-[10%] hidden w-10 animate-float sm:block lg:w-12" />
+        <Planet tone="sun" ring className="absolute right-[2%] top-[13%] hidden w-16 animate-float-slow sm:block lg:right-[47%] lg:top-[12%] lg:w-12" />
         <Star className="absolute left-[44%] top-[6%] hidden w-5 animate-twinkle lg:block" color="#FF997D" />
         <Sparkle className="absolute left-[8%] bottom-[30%] w-4 animate-twinkle" color="#B6A0ED" style={{ animationDelay: ".8s" }} />
         <Comet className="absolute right-[6%] top-[4%] hidden w-28 opacity-80 lg:block" />
@@ -72,7 +74,7 @@ export function Hero() {
         <Cloud className="absolute bottom-[16%] left-0 w-24 animate-drift opacity-70" style={{ animationDelay: "-19s", animationDuration: "52s" }} />
       </div>
 
-      <div className="container-x grid items-center gap-x-8 gap-y-5 pb-14 pt-5 sm:pt-8 lg:min-h-[calc(100svh-var(--hh))] lg:grid-cols-[1.05fr_1fr] lg:py-6 xl:gap-x-12">
+      <div className="container-x grid items-center gap-x-8 gap-y-5 pb-12 pt-6 sm:pt-12 lg:min-h-[calc(100svh-var(--hh))] lg:grid-cols-[1fr_1.12fr] lg:py-6 xl:gap-x-12">
         {/* Текст */}
         <div className="relative z-10 order-1 text-center lg:text-left">
           <motion.p
@@ -115,13 +117,13 @@ export function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.38, duration: 0.5 }}
-            className="mt-5 flex flex-col items-center gap-2.5 sm:flex-row sm:justify-center lg:justify-start"
+            className="mt-5 flex flex-col items-center gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start"
           >
             <a
               href={waLink(t.wa.message)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex h-13 w-full max-w-[320px] items-center justify-center gap-2.5 bg-wa pl-3 pr-6 text-[16px] font-black text-white shadow-[0_5px_0_#12A64E] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_8px_0_#12A64E] active:translate-y-1 active:shadow-[0_1px_0_#12A64E] sm:w-auto"
+              className="group relative inline-flex h-13 w-full whitespace-nowrap max-w-[320px] items-center justify-center gap-2.5 bg-wa pl-3 pr-6 text-[16px] font-black text-white shadow-[0_5px_0_#12A64E] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_8px_0_#12A64E] active:translate-y-1 active:shadow-[0_1px_0_#12A64E] sm:w-auto"
               style={{ borderRadius: "34px 18px 34px 34px" }}
             >
               <span className="grid h-9 w-9 place-items-center rounded-full bg-white/25 transition-transform duration-500 group-hover:rotate-[360deg]">
@@ -135,7 +137,7 @@ export function Hero() {
             </a>
             <a
               href={site.phoneHref}
-              className="inline-flex h-13 w-full max-w-[320px] items-center justify-center gap-2 bg-white px-5 text-[15px] font-extrabold text-ink shadow-[0_4px_0_#CFE1FF] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 sm:w-auto"
+              className="inline-flex h-13 w-full whitespace-nowrap max-w-[320px] items-center justify-center gap-2 bg-white px-5 text-[15px] font-extrabold text-ink shadow-[0_4px_0_#CFE1FF] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 sm:w-auto"
               style={{ borderRadius: "18px 34px 34px 34px" }}
             >
               <IconPhone className="h-4.5 w-4.5 text-sky-deep" />
@@ -144,7 +146,7 @@ export function Hero() {
           </motion.div>
 
           {/* Факты-планеты */}
-          <ul className="mt-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-center lg:justify-start">
+          <ul className="mt-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-2.5 sm:gap-y-3 lg:justify-start">
             {facts.map((f, i) => {
               const [big, small] = t.hero.facts[f.key];
               return (
@@ -159,9 +161,8 @@ export function Hero() {
                     className="group flex items-center gap-2 bg-white/85 py-1.5 pl-1.5 pr-3.5 text-left shadow-[0_6px_18px_-10px_rgba(38,47,94,0.35)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-2deg]"
                     style={{ borderRadius: f.shape }}
                   >
-                    <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full" style={{ background: f.tone }}>
-                      <span className="absolute -inset-1 rounded-full border-2 border-dashed opacity-60 transition-transform duration-700 group-hover:rotate-180" style={{ borderColor: f.ring }} />
-                      <span className="h-2.5 w-2.5 rounded-full bg-white/80" />
+                    <span className={`grid h-10 w-10 shrink-0 place-items-center transition-transform duration-500 group-hover:rotate-12 ${f.badge}`} style={{ background: f.tone }}>
+                      {f.icon}
                     </span>
                     <span className="leading-tight">
                       <span className="block whitespace-nowrap text-[15px] font-black text-ink">{big}</span>
@@ -174,43 +175,50 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* Фото в органической маске */}
+        {/* Главное фото целиком в рамке-облаке: дети стоят по всей ширине кадра, поэтому пропорции не меняются */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, rotate: -3 }}
+          initial={{ opacity: 0, scale: 0.92, rotate: -2 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 90, damping: 14, delay: 0.15 }}
-          className="relative order-first mx-auto mt-1 w-[min(60vw,250px)] sm:w-[340px] lg:order-2 lg:mt-0 lg:w-[min(100%,min(470px,62svh))]"
+          transition={{ type: "spring", stiffness: 90, damping: 14, delay: 0.1 }}
+          className="relative order-first mx-auto mt-3 w-full max-w-[420px] sm:max-w-[560px] lg:order-2 lg:mt-0 lg:max-w-none"
         >
-          <div className="relative aspect-[1/0.96]">
-            {/* орбита вокруг фото */}
-            <svg viewBox="0 0 200 200" className="absolute -inset-[9%] h-[118%] w-[118%] animate-spin-slow" aria-hidden>
-              <ellipse cx="100" cy="100" rx="96" ry="88" fill="none" stroke="#B6A0ED" strokeWidth="1.4" strokeDasharray="2 6" />
-              <circle cx="196" cy="100" r="5" fill="#FF997D" />
-              <circle cx="20" cy="56" r="3.5" fill="#8EBBFF" />
+          <div className="relative px-1 sm:px-3">
+            {/* мягкие пятна за фото */}
+            <div className="absolute -bottom-[9%] -left-[2%] -z-10 h-[62%] w-[46%] bg-sky-soft animate-morph" aria-hidden />
+            <div className="absolute -right-[2%] -top-[13%] -z-10 h-[70%] w-[50%] bg-sun-soft animate-morph" style={{ animationDelay: "-6s" }} aria-hidden />
+            <div className="absolute -bottom-[12%] right-[16%] -z-10 h-[40%] w-[32%] bg-coral-soft shape-bloom" aria-hidden />
+            {/* орбита со спутниками */}
+            <svg viewBox="0 0 400 240" className="absolute -inset-x-[3%] -inset-y-[12%] -z-10 h-[124%] w-[106%]" preserveAspectRatio="none" aria-hidden>
+              <ellipse cx="200" cy="120" rx="196" ry="114" fill="none" stroke="#B6A0ED" strokeWidth="2" strokeDasharray="3 9" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             </svg>
-            <div className="absolute inset-0 translate-x-3 translate-y-3 bg-sun animate-morph" aria-hidden />
             {mainIsVideo && heroVideo ? (
-              <HeroVideo video={heroVideo} className="absolute inset-0" maskClass="animate-morph" />
+              <HeroVideo video={heroVideo} className="aspect-video" maskClass="shape-cloud-wide" />
+            ) : heroPhoto ? (
+              <ZoomPhoto photo={heroPhoto} alt={t.hero.photoAlt} shape="shape-cloud-wide" accent="#B6A0ED" sizes="(min-width: 1280px) 590px, (min-width: 1024px) 52vw, (min-width: 640px) 540px, 94vw" priority />
             ) : (
-              <div className="absolute inset-0 overflow-hidden border-[5px] border-white bg-lilac-soft shadow-[0_24px_50px_-24px_rgba(38,47,94,0.5)] animate-morph">
-                {heroPhoto ? <Photo photo={heroPhoto} alt={t.hero.photoAlt} priority /> : <PhotoPlaceholder />}
+              <div className="aspect-video overflow-hidden shape-cloud-wide">
+                <PhotoPlaceholder />
               </div>
             )}
             {/* второй медиафайл — видео в «иллюминаторе» */}
             {heroPhoto && heroVideo && (
-              <HeroVideo video={heroVideo} className="absolute -bottom-4 -left-4 aspect-square w-[40%] sm:-left-8" maskClass="rounded-full border-[4px] border-white shadow-lg" />
+              <HeroVideo video={heroVideo} className="absolute -bottom-10 -left-2 aspect-square w-[30%] sm:-left-6" maskClass="rounded-full border-[4px] border-white shadow-lg" />
             )}
-            <Rocket className="absolute -right-2 -top-4 w-9 rotate-[24deg] animate-float sm:w-11" />
-            <Star face className="absolute -left-3 top-[14%] w-10 animate-wiggle sm:w-12" color="#FFDB65" />
-            {!heroVideo && <Planet tone="coral" ring ringTone="sky" className="absolute -bottom-3 right-[6%] w-14 animate-float-slow sm:w-16" />}
+            <Sun className="absolute -right-1 -top-7 w-12 animate-float-slow sm:-right-3 sm:-top-10 sm:w-16" />
+            <Rocket className="absolute -left-1 -top-7 w-6 -rotate-[18deg] animate-float sm:-top-10 sm:w-8" />
+            {!heroVideo && <Star face className="absolute -bottom-5 left-[5%] w-9 animate-wiggle sm:-bottom-7 sm:w-12" color="#FFDB65" />}
+            <Flower className="absolute -bottom-4 right-[21%] w-7 animate-float sm:-bottom-6 sm:w-10" />
+            <Balloon className="absolute -bottom-6 right-[2%] w-6 animate-float-slow sm:-bottom-9 sm:w-8" color="#8EBBFF" />
           </div>
         </motion.div>
       </div>
 
-      {/* волна-переход к следующему разделу */}
-      <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-8 w-full sm:h-12" aria-hidden>
-        <path d="M0 30c160-30 320-30 480-6s320 26 480 0 320-30 480-4v28H0Z" fill="#FFFFFF" />
-      </svg>
+      {/* облака-переход к следующему разделу */}
+      <div className="pointer-events-none absolute inset-x-0 -bottom-px h-7 overflow-hidden sm:h-10" aria-hidden>
+        <svg viewBox="0 0 1440 46" preserveAspectRatio="none" className="h-full w-full min-w-[900px] max-w-none -scale-y-100">
+          <path d="M0 0h1440v16c-40 34-110 30-150 6-38 26-130 28-172 2-44 24-120 20-156-4-46 30-140 30-186 4-36 22-110 20-146-2-48 28-134 28-176 2-40 24-120 22-156-4-44 28-120 26-150 4-40 20-108 14-148-8Z" fill="#fff" />
+        </svg>
+      </div>
     </section>
   );
 }

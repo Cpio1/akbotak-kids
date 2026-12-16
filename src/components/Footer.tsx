@@ -12,7 +12,7 @@ export function Footer() {
   return (
     <footer className="relative isolate overflow-x-clip bg-ink text-white">
       <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className="absolute inset-x-0 -top-px h-6 w-full sm:h-9" aria-hidden>
-        <path d="M0 0h1440v8c-200 32-400 32-600 10S360-4 180 14 40 26 0 18Z" fill="#FFFFFF" />
+        <path d="M0 0h1440v8c-200 32-400 32-600 10S360-4 180 14 40 26 0 18Z" fill="#BFE6CE" />
       </svg>
       <div className="stars-bg pointer-events-none absolute inset-0 -z-10 opacity-50" aria-hidden />
       <Planet tone="lilac" ring className="pointer-events-none absolute right-[4%] top-10 -z-10 w-14 animate-float-slow opacity-80" />
